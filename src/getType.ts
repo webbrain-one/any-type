@@ -71,7 +71,10 @@ export default function (jsonString: string, space = '    ') {
         }
         // 简单类型
         else {
-            const type = typeof node;
+            let type = typeof node;
+            if (node === null) {
+                type = 'null';
+            }
             if (void 0 === propsName) {
                 typeArray.push(`${indent}${type}`);
             } else {
